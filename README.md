@@ -1,16 +1,36 @@
-# flutter_application_1
+# In-Class Activity 15 - Inventory Management App
 
-A new Flutter project.
+## Features
 
-## Getting Started
+- Full CRUD with Firebase Firestore:
+  - Create, Read (real-time), Update, Delete items in `items` collection.
+- Item model:
+  - `id`, `name`, `quantity`, `price`, `category`, `createdAt`
+  - `toMap()` / `fromMap()` for Firestore.
+- FirestoreService:
+  - `addItem`, `getItemsStream`, `updateItem`, `deleteItem`.
+- UI:
+  - Home screen with `StreamBuilder<List<Item>>` + `ListView.builder`
+  - Tap item → edit screen (pre-filled)
+  - FAB → add new item
+  - Delete from edit screen
 
-This project is a starting point for a Flutter application.
+## Enhanced Features Implemented
 
-A few resources to get you started if this is your first Flutter project:
+1. **Advanced Search & Filtering**
+   - Search bar filters by item name in real-time
+   - Category dropdown
+   - "Low stock only" toggle (qty ≤ 5)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+2. **Data Insights Dashboard**
+   - Separate Insights screen
+   - Total unique items
+   - Total inventory value (Σ qty * price)
+   - List of out-of-stock items
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## How to Run
+
+1. Install dependencies:
+
+   ```bash
+   flutter pub get
